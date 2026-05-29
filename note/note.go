@@ -20,7 +20,7 @@ func (n *Note) Display() {
 	fmt.Printf("Content:\n%s\n\n", n.Content)
 }
 
-func (n *Note) WriteToFile() error {
+func (n *Note) Save() error {
 	fileName := strings.ReplaceAll(strings.ToLower(n.Title), " ", "_")
 	jsonData, jsonErr := json.Marshal(n)
 	if jsonErr != nil {
@@ -31,12 +31,12 @@ func (n *Note) WriteToFile() error {
 	return writeError
 }
 
-func New(inputTitle, inputContent string) (Note, error) {
+func New(inputTitle, inputContent string) (*Note, error) {
 	if inputTitle == "" || inputContent == "" {
-		return Note{}, errors.New("Input title and content cannot be empty.")
+		return &Note{}, errors.New("Input title and content cannot be empty.")
 	}
 
-	return Note{
+	return &Note{
 		Title:     inputTitle,
 		Content:   inputContent,
 		CreatedAt: time.Now(),
